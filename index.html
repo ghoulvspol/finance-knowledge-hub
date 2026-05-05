@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>滔哥的金融知识图谱</title>
+<link rel="icon" href="data:,">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=DM+Sans:wght@400;500;700&display=swap');
+
+:root{
+  --bg:#FAF7F2;
+  --bg2:#F3EDE4;
+  --text:#1B1B18;
+  --text2:#6B6560;
+  --orange:#E85D04;
+  --orange-dark:#C44D03;
+  --orange-light:#FB923C;
+  --orange-glow:rgba(232,93,4,.12);
+  --orange-soft:#FFF3E8;
+  --dark:#1A1510;
+  --dark-light:#2C2418;
+  --dark-mid:#3D3225;
+  --cream:#FFF8EE;
+  --border:#E0D6C8;
+  --card:#FFFFFF;
+  --serif:'Noto Serif SC','Crimson Pro',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* ── Hero Section ── */
+.hero{
+  width:100%;
+  background:linear-gradient(135deg,var(--dark) 0%,var(--dark-light) 50%,var(--dark-mid) 100%);
+  padding:80px 24px 72px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  top:-60%;left:-20%;
+  width:140%;height:200%;
+  background:radial-gradient(ellipse at 30% 50%,rgba(232,93,4,.12) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;max-width:720px;margin:0 auto}
+.hero-logo{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:72px;height:72px;border-radius:18px;
+  background:linear-gradient(135deg,var(--orange),var(--orange-dark));
+  color:#fff;font-family:var(--serif);font-size:36px;font-weight:900;
+  margin-bottom:28px;
+  box-shadow:0 8px 32px rgba(232,93,4,.3);
+}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(28px,5vw,44px);
+  font-weight:900;
+  color:#fff;
+  line-height:1.3;
+  margin-bottom:16px;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,var(--orange-light),var(--orange));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero p{
+  font-size:clamp(15px,2vw,18px);
+  color:rgba(255,255,255,.6);
+  line-height:1.7;
+  max-width:540px;
+  margin:0 auto;
+}
+
+/* ── Stats Bar ── */
+.stats{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  padding:32px 24px;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.stat{text-align:center}
+.stat-num{
+  font-family:var(--serif);
+  font-size:32px;font-weight:900;
+  color:var(--orange);
+}
+.stat-label{
+  font-size:13px;color:var(--text2);
+  margin-top:4px;
+}
+
+/* ── Cards Grid ── */
+.cards-section{
+  width:100%;max-width:960px;
+  padding:56px 24px 72px;
+}
+.cards-section h2{
+  font-family:var(--serif);
+  font-size:24px;font-weight:700;
+  text-align:center;
+  margin-bottom:40px;
+  color:var(--text);
+}
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+.card{
+  display:block;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:32px 28px;
+  text-decoration:none;
+  color:var(--text);
+  transition:all .25s ease;
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  background:linear-gradient(90deg,var(--orange),var(--orange-light));
+  opacity:0;
+  transition:opacity .25s ease;
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(0,0,0,.08);
+  border-color:var(--orange);
+}
+.card:hover::before{opacity:1}
+.card-icon{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:52px;height:52px;border-radius:14px;
+  font-size:26px;
+  margin-bottom:20px;
+}
+.card-icon.pay{background:#FFF3E8}
+.card-icon.ins{background:#EFF6FF}
+.card-icon.credit{background:#F0FDF4}
+.card-icon.fund{background:#FFF7ED}
+.card h3{
+  font-family:var(--serif);
+  font-size:20px;font-weight:700;
+  margin-bottom:10px;
+}
+.card p{
+  font-size:14px;
+  color:var(--text2);
+  line-height:1.7;
+  margin-bottom:16px;
+}
+.card-meta{
+  font-size:12px;
+  color:var(--orange);
+  font-weight:500;
+}
+.card-meta span{
+  display:inline-block;
+  background:var(--orange-soft);
+  padding:3px 10px;
+  border-radius:20px;
+  margin-right:6px;
+}
+
+/* ── Footer ── */
+footer{
+  width:100%;
+  text-align:center;
+  padding:32px 24px;
+  border-top:1px solid var(--border);
+  font-size:13px;
+  color:var(--text2);
+  background:var(--card);
+}
+footer a{color:var(--orange);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ── Responsive ── */
+@media(max-width:640px){
+  .hero{padding:56px 20px 48px}
+  .hero-logo{width:56px;height:56px;font-size:28px}
+  .stats{gap:24px;padding:24px 16px}
+  .stat-num{font-size:24px}
+  .cards-section{padding:40px 16px 56px}
+  .card{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>滔哥的<em>金融知识图谱</em></h1>
+    <p>覆盖支付、保险、信贷、基金等多个金融领域，构建结构化的中文知识网络。从基础概念到行业实践，从监管框架到前沿趋势，普及金融知识概念。</p>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">4</div><div class="stat-label">业务领域</div></div>
+  <div class="stat"><div class="stat-num">260+</div><div class="stat-label">知识卡片</div></div>
+  <div class="stat"><div class="stat-num">2000+</div><div class="stat-label">内部链接</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">中文原创</div></div>
+</div>
+
+<!-- Cards -->
+<section class="cards-section">
+  <h2>选择你感兴趣的领域</h2>
+  <div class="cards-grid">
+
+    <a class="card" href="https://ghoulvspol.github.io/payment-knowledge-graph/" target="_blank">
+      <div class="card-icon pay">💳</div>
+      <h3>支付业务体系</h3>
+      <p>从第三方支付到跨境清结算，从二维码支付到数字货币。涵盖支付全链路：收单、清算、结算、风控、合规。</p>
+      <div class="card-meta">
+        <span>61 张卡片</span><span>418 条链接</span>
+      </div>
+    </a>
+
+    <a class="card" href="https://ghoulvspol.github.io/insurance-knowledge-graph/" target="_blank">
+      <div class="card-icon ins">🛡️</div>
+      <h3>保险业务体系</h3>
+      <p>寿险、健康险、财产险全品类覆盖。从精算原理到核保理赔，从偿二代到互联网保险创新。</p>
+      <div class="card-meta">
+        <span>55 张卡片</span><span>380+ 条链接</span>
+      </div>
+    </a>
+
+    <a class="card" href="https://ghoulvspol.github.io/credit-knowledge-graph/" target="_blank">
+      <div class="card-icon credit">🏦</div>
+      <h3>信贷业务体系</h3>
+      <p>从个人消费贷到企业供应链金融，从信用评分到贷后管理。覆盖银行信贷、互联网贷款、征信体系全貌。</p>
+      <div class="card-meta">
+        <span>58 张卡片</span><span>400+ 条链接</span>
+      </div>
+    </a>
+
+    <a class="card" href="https://ghoulvspol.github.io/fund-knowledge-graph/" target="_blank">
+      <div class="card-icon fund">📈</div>
+      <h3>基金业务体系</h3>
+      <p>公募、私募、ETF、QDII全产品线。从净值计算到资产配置，从基金经理到全球资管巨头。</p>
+      <div class="card-meta">
+        <span>66 张卡片</span><span>268 条链接</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  滔哥的金融知识图谱 · 支付 · 保险 · 信贷 · 基金<br>
+  <span style="opacity:.6">Built with Obsidian + Python · 2024-2026</span>
+</footer>
+
+</body>
+</html>
